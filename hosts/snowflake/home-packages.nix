@@ -37,7 +37,7 @@ in
       # Development and electronics
       # Personal Android client, available independently of the host webcam bundle.
       android-tools
-      jetbrains.rider
+      # Rider 2026.2.4 is marked insecure in nixpkgs 26.11 (CVE-2026-111497 and CVE-2026-114938).
 
       # System monitoring
       btop-rocm
