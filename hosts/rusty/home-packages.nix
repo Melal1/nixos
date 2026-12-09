@@ -1,9 +1,8 @@
-{
-  inputs,
-  lib,
-  pkgs,
-  unstable,
-  ...
+{ inputs
+, lib
+, pkgs
+, unstable
+, ...
 }:
 let
   fromSystem = import ../../modules/home/lib/after-home-packages.nix lib;
@@ -35,9 +34,14 @@ in
 
       # Typing practice
       smassh
+
     ])
     # Media tools
-    # Keep the former shared CLI priority so Noctalia's stable FFmpeg wins.
-    ++ [ unstable.ffmpeg ]
+    ++ [
+      unstable.ffmpeg
+
+      # vpn
+      unstable.proton-vpn
+    ]
   );
 }

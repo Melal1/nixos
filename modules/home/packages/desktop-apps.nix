@@ -1,9 +1,8 @@
-{
-  inputs,
-  pkgs,
-  unstable,
-  lib,
-  ...
+{ inputs
+, pkgs
+, unstable
+, lib
+, ...
 }:
 let
   fromSystem = import ../lib/after-home-packages.nix lib;
@@ -19,7 +18,6 @@ in
       bibata-cursors
 
       # Networking and downloads
-      proton-vpn
       qbittorrent
 
       # Documents and notes
@@ -33,11 +31,9 @@ in
       kdePackages.gwenview
 
       # Windows compatibility
-      wineWow64Packages.stable
+      wineWow64Packages.stableFull
       winetricks
 
-      # Web browsing
-      librewolf
     ])
     ++ (with unstable; [
       # Communication and file sharing

@@ -77,8 +77,11 @@ in
 
       # Media
       vlc
-      # Keep the former shared CLI priority so Noctalia's stable FFmpeg wins.
+      spotify
       ffmpeg
+
+      # vpn
+      proton-vpn
     ])
     ++ [
       # Terminal communication
