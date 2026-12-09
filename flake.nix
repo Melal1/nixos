@@ -12,15 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    rea-flake = {
-      url = "github:Fractal-Tess/rea-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
-      # Serein's locked dependencies require a newer Rust than stable provides.
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     winapps = {
       url = "github:winapps-org/winapps";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -29,11 +20,6 @@
     apple-fonts = {
       url = "github:Lyndeno/apple-fonts.nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
-    tincan-cli = {
-      url = "github:bilalyazicioglu/tincan-cli/develop";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     skwd-wall = {

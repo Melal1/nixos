@@ -149,27 +149,6 @@
     "flake-parts_3": {
       "inputs": {
         "nixpkgs-lib": [
-          "serein",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1788450739,
-        "narHash": "sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "31729ca8cbdb4fa927b34e5f4353e6a83f39e993",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
-    "flake-parts_4": {
-      "inputs": {
-        "nixpkgs-lib": [
           "toofan",
           "nixpkgs"
         ]
@@ -393,26 +372,6 @@
         "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
       }
     },
-    "rea-flake": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794792918,
-        "narHash": "sha256-DxrQGMX3mOo0UGf9O5N8xx9lbCamPZuYILyl1nO2p9Y=",
-        "owner": "Fractal-Tess",
-        "repo": "rea-flake",
-        "rev": "46e10499d45175a6be2cfa355bd063971c33040f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Fractal-Tess",
-        "repo": "rea-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "apple-fonts": "apple-fonts",
@@ -424,34 +383,10 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
-        "rea-flake": "rea-flake",
-        "serein": "serein",
         "skwd-wall": "skwd-wall",
-        "tincan-cli": "tincan-cli",
         "toofan": "toofan",
         "treefmt-nix": "treefmt-nix",
         "winapps": "winapps"
-      }
-    },
-    "serein": {
-      "inputs": {
-        "flake-parts": "flake-parts_3",
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795093636,
-        "narHash": "sha256-nCjv1ZAnopxar/px2gWt/SFMMyQajAZRGfa+fnLh2/E=",
-        "owner": "ViceVerse-cz",
-        "repo": "Serein",
-        "rev": "d201258bf0efb1f082bede9e59fcb43ccfbbcd22",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ViceVerse-cz",
-        "repo": "Serein",
-        "type": "github"
       }
     },
     "sf-arabic": {
@@ -574,30 +509,9 @@
         "type": "github"
       }
     },
-    "tincan-cli": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794742775,
-        "narHash": "sha256-Pqm+LxxZspQCfQIeTFPwPJo0pj0QZV8Pv31AFLwyuMw=",
-        "owner": "bilalyazicioglu",
-        "repo": "tincan-cli",
-        "rev": "6b3f92f6df4a912cfb9e86aa1c95d7fc0a821607",
-        "type": "github"
-      },
-      "original": {
-        "owner": "bilalyazicioglu",
-        "ref": "develop",
-        "repo": "tincan-cli",
-        "type": "github"
-      }
-    },
     "toofan": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_3",
         "nixpkgs": [
           "nixpkgs"
         ]

@@ -13,7 +13,6 @@ let
   };
 in
 {
-  imports = [ inputs.rea-flake.homeManagerModules.default ];
   programs.neovim = {
     enable = lib.mkDefault true;
     withRuby = lib.mkDefault false;
@@ -22,15 +21,16 @@ in
     package = inputs.neovim-nightly-overlay.packages.${sys}.default;
   };
 
-  programs.rea = {
-    enable = false;
-    # REA rejects the Node 24.21.0 runtime in the pinned nixpkgs.
-    package = inputs.rea-flake.packages.${sys}.rea.override {
-      nodejs_24 = pkgs.nodejs_22;
-      # REA requires Ghidra 12.1.x; stable still provides 12.0.4.
-      inherit (unstable) ghidra;
-    };
-  };
+  # imports = [ inputs.rea-flake.homeManagerModules.default ];
+  # programs.rea = {
+  #   enable = false;
+  #   # REA rejects the Node 24.21.0 runtime in the pinned nixpkgs.
+  #   package = inputs.rea-flake.packages.${sys}.rea.override {
+  #     nodejs_24 = pkgs.nodejs_22;
+  #     # REA requires Ghidra 12.1.x; stable still provides 12.0.4.
+  #     inherit (unstable) ghidra;
+  #   };
+  # };
 
   home.packages = fromSystem (
     (with pkgs; [
@@ -76,8 +76,9 @@ in
       # inputs.tincan-cli.packages.${sys}.default
 
       # Typing practice
-      inputs.toofan.packages.${sys}.default
-      inputs.serein.packages.${sys}.default
+      # inputs.toofan.packages.${sys}.default
+      # rust discord client
+      # inputs.serein.packages.${sys}.default
 
     ]
   );
