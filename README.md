@@ -756,6 +756,7 @@ Themes are directories in `~/.local/share/assets/themes/<name>/` with these opti
 | `kitty` | Kitty colors → `~/.config/kitty/current.conf` |
 | `ghostty` | Ghostty settings → `~/.config/ghostty/theme` |
 | `niri` | Top-level KDL settings → `~/.config/niri/default.kdl` |
+| `sway` | Sway color commands → `~/.config/sway/default.conf`; reloads the active Sway session |
 | `noctalia` | TOML `[theme]` settings → `~/.config/noctalia/default.toml` |
 | `noctalia-palette` | Palette JSON → `~/.config/noctalia/palettes/default.json` |
 | `wallpaper` or `wallpapers/` | One image, or a directory of image choices → `~/.local/state/theme/wallpaper` |

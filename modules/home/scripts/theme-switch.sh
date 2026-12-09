@@ -18,7 +18,7 @@ usage() {
          theme-switch --list
 
   Themes are directories in $THEMES_DIR with slot-named
-  symlinks: kitty, ghostty, niri, noctalia, noctalia-palette,
+  symlinks: kitty, ghostty, niri, sway, noctalia, noctalia-palette,
   video, wallpaper (or a wallpapers/ dir). Missing slots are optional.
 EOF
     exit 1
@@ -93,6 +93,11 @@ if [ -e "$THEME_DIR/ghostty" ]; then
 fi
 if [ -f "$CONFIG_DIR/niri/config.kdl" ] && [ -e "$THEME_DIR/niri" ]; then
     link_slot "$THEME_DIR/niri" "$CONFIG_DIR/niri/default.kdl" || true
+fi
+if [ -f "$CONFIG_DIR/sway/config" ] && [ -e "$THEME_DIR/sway" ]; then
+    if link_slot "$THEME_DIR/sway" "$CONFIG_DIR/sway/default.conf" && [ -n "${SWAYSOCK:-}" ]; then
+        swaymsg reload >/dev/null || warn "Sway could not reload its theme"
+    fi
 fi
 NOCTALIA_CHANGED=0
 if [ -f "$CONFIG_DIR/noctalia/config.toml" ]; then
@@ -180,7 +185,7 @@ if [ -n "$CHOSEN_MEDIA" ]; then
             warn "skwd-helm apply failed"
         fi
     else
-        warn "skwd-walld is not active; wallpaper will apply at the next Niri login"
+        warn "skwd-walld is not active; wallpaper will apply at the next compositor login"
     fi
 fi
 

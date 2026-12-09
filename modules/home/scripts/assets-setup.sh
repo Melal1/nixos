@@ -142,6 +142,9 @@ symlink_absent "$DOTFILES/modules/home/programs/terminals/ghostty/themes/$DEFAUL
 if [ -f "$CONFIG_DIR/niri/config.kdl" ]; then
     symlink_absent "$CONFIG_DIR/niri/themes/default.kdl" "$CONFIG_DIR/niri/default.kdl"
 fi
+if [ -f "$CONFIG_DIR/sway/config" ]; then
+    symlink_absent "$CONFIG_DIR/sway/themes/default.conf" "$CONFIG_DIR/sway/default.conf"
+fi
 if [ -f "$CONFIG_DIR/noctalia/config.toml" ]; then
     symlink_absent "$CONFIG_DIR/noctalia/themes/black-mo.toml" "$CONFIG_DIR/noctalia/default.toml"
     symlink_absent "$CONFIG_DIR/noctalia/palettes/black-mo.json" "$CONFIG_DIR/noctalia/palettes/default.json"
@@ -167,7 +170,7 @@ if [ -e "$HOME/.local/state/theme/media" ]; then
             warn "skwd-helm apply failed"
         fi
     else
-        ok "wallpaper link present (skwd-walld not running; niri applies it at login)"
+        ok "wallpaper link present (skwd-walld not running; it will apply at login)"
     fi
 else
     warn "$HOME/.local/state/theme/media not set"

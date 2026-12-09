@@ -10,6 +10,7 @@
 #     kitty        -> (kitty theme file in the dotfiles repo)
 #     ghostty      -> (ghostty theme file in the dotfiles repo)
 #     niri         -> (KDL theme fragment)
+#     sway         -> (Sway color configuration)
 #     noctalia     -> (TOML file with a [theme] section, custom_palette = "default")
 #     noctalia-palette -> (custom palette JSON)
 #     video        -> (video file in the assets repo)
