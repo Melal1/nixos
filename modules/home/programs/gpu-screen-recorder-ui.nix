@@ -7,20 +7,25 @@
 }:
 let
   cfg = config.my.home.gpu-screen-recorder-ui;
+  startupCommands = lib.mkAfter (
+    lib.optionalString cfg.autostart ''
+      if ! pgrep -u "$UID" -x gsr-ui > /dev/null; then
+        ${unstable.gpu-screen-recorder-ui}/bin/gsr-ui &
+      fi
+    ''
+  );
+
 in
 {
   options.my.home.gpu-screen-recorder-ui = {
     enable = lib.mkEnableOption "GPU Screen Recorder frontends";
-    autostart = lib.mkEnableOption "the GPU Screen Recorder UI overlay at Niri login";
+    autostart = lib.mkEnableOption "the GPU Screen Recorder UI overlay at compositor login";
   };
   config = lib.mkIf cfg.enable {
-    my.home.wm.niri.startupCommands = lib.mkAfter (
-      lib.optionalString cfg.autostart ''
-        if ! pgrep -u "$UID" -x gsr-ui > /dev/null; then
-          ${unstable.gpu-screen-recorder-ui}/bin/gsr-ui &
-        fi
-      ''
-    );
+    my.home.wm = {
+      niri = { inherit startupCommands; };
+      sway = { inherit startupCommands; };
+    };
     assertions = [
       {
         assertion = osConfig == null || (osConfig.programs.gpu-screen-recorder.enable or false);

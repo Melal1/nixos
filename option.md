@@ -135,13 +135,16 @@ To keep recording on Snowflake without its UI, replace the existing `enable = os
 
 There is no `my.home.winapps.enable` switch. Turning the host option off removes the managed integration on the next Home Manager switch. VM startup remains manual. A standalone Home without `osConfig` skips WinApps. [Host module](modules/nixos/system/winapps.nix) · [Home module](modules/home/programs/winapps.nix) · [VM setup](README.md#winapps)
 
-### Niri and battery · optional Home session, automatic brightness bindings
+### Niri, Sway and battery
 
 | Option | Type and default | Current selection and effect |
 | --- | --- | --- |
 | `my.desktop.niri.enable` | Boolean, `false` | Both. Enables the system Niri session, display manager, and portals. |
 | `my.home.wm.niri.enable` | Boolean, `false` | The desktop preset enables it on both. The user can disable it independently. When a host is supplied, Home checks that its Niri session is enabled. |
 | `my.home.wm.niri.startupCommands` | Lines of shell text, `""` | Home merges contributions into `niri-autostart`. Both restore Skwd wallpaper. Snowflake also starts the recorder overlay. |
+| `my.desktop.sway.enable` | Boolean, `false` | Snowflake. Adds standard Sway to the Ly session menu alongside Niri. |
+| `my.home.wm.sway.enable` | Boolean, `false` | On Snowflake this follows the host option. Installs the Sway configuration and bindings. |
+| `my.home.wm.sway.startupCommands` | Lines of shell text, `""` | Home merges Skwd, recorder and user commands into `sway-autostart`. |
 | `my.hardware.battery.present` | Boolean, `false` | Rusty. With Home Niri enabled, battery presence automatically adds brightness keys and brightnessctl to the Niri configuration. |
 
 ### Noctalia and CPU targeting · optional shell, inherited build target

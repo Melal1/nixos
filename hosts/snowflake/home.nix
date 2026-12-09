@@ -1,9 +1,8 @@
-{
-  config,
-  lib,
-  pkgs,
-  osConfig,
-  ...
+{ config
+, lib
+, pkgs
+, osConfig
+, ...
 }:
 {
   imports = [
@@ -22,6 +21,7 @@
   );
 
   my.home = {
+    wm.sway.enable = lib.mkDefault osConfig.my.desktop.sway.enable;
     noctalia.enable = lib.mkDefault true;
     keyboardTools.enable = lib.mkDefault true;
     bluetoothClient.enable = lib.mkDefault true;
@@ -48,5 +48,15 @@
     };
     obs.gstreamer.enable = lib.mkDefault true;
   };
+  # Initial Niri monitor arrangement. nwg-displays can override it in sway/outputs.
+  xdg.configFile."sway/host-outputs.conf" = lib.mkIf config.my.home.wm.sway.enable {
+    text = ''
+      output HDMI-A-1 mode 1920x1080@74.973Hz scale 1 pos 0 176
+      output DP-1 mode 2560x1440@179.877Hz scale 1 pos 1920 0
+      workspace 1:HDMI-A-1 output HDMI-A-1
+      workspace 1:DP-1 output DP-1
+    '';
+  };
+
   programs.obs-studio.enable = lib.mkDefault true;
 }

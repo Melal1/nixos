@@ -12,7 +12,7 @@ in
     { config, pkgs, ... }:
     let
       inherit (config) devShells;
-      niriHomes = homeConfigs // {
+      wmHomes = homeConfigs // {
         rusty-alternate-noctalia = homeConfigs."melal@rusty".extendModules {
           modules = [
             {
@@ -111,6 +111,7 @@ in
                     )
                     [
                       ".local/bin/niri-autostart"
+                      ".local/bin/sway-autostart"
                       ".local/bin/mpv-mix"
                     ]
                   }
@@ -128,24 +129,56 @@ in
           cp ${../modules/home/programs/wm/niri/themes/default.kdl} niri/default.kdl
           ${lib.concatMapStringsSep "\n" (
             homeName:
-            lib.optionalString niriHomes.${homeName}.config.my.home.wm.niri.enable ''
+            lib.optionalString wmHomes.${homeName}.config.my.home.wm.niri.enable ''
               cp --remove-destination ${
                 pkgs.writeText "${homeName}-browser.kdl"
-                  niriHomes.${homeName}.config.xdg.configFile."niri/browser.kdl".text
+                  wmHomes.${homeName}.config.xdg.configFile."niri/browser.kdl".text
               } niri/browser.kdl
               cp --remove-destination ${
                 pkgs.writeText "${homeName}-applications.kdl"
-                  niriHomes.${homeName}.config.xdg.configFile."niri/applications.kdl".text
+                  wmHomes.${homeName}.config.xdg.configFile."niri/applications.kdl".text
               } niri/applications.kdl
-              ${lib.optionalString niriHomes.${homeName}.config.my.home.noctalia.enable ''
+              ${lib.optionalString wmHomes.${homeName}.config.my.home.noctalia.enable ''
                 cp ${../modules/home/programs/noctalia/niri.kdl} niri/noctalia.kdl
               ''}
               niri validate --config niri/config.kdl
               rm -f niri/noctalia.kdl
             ''
-          ) (builtins.attrNames niriHomes)}
+          ) (builtins.attrNames wmHomes)}
           touch "$out"
         '';
+
+        sway-config =
+          pkgs.runCommand "sway-config-check" { nativeBuildInputs = [ pkgs.sway-unwrapped ]; }
+            ''
+              export XDG_RUNTIME_DIR="$TMPDIR/runtime" WLR_BACKENDS=headless WLR_RENDERER=pixman
+              mkdir -m 700 "$XDG_RUNTIME_DIR"
+              ${lib.concatMapStringsSep "\n" (
+                homeName:
+                let
+                  cfg = wmHomes.${homeName}.config;
+                  files = cfg.xdg.configFile;
+                in
+                lib.optionalString cfg.my.home.wm.sway.enable ''
+                  mkdir -p "${homeName}/themes"
+                  cp ${../modules/home/programs/wm/sway/session.conf} "${homeName}/config"
+                  cp ${files."sway/themes/default.conf".source} "${homeName}/themes/default.conf"
+                  cp ${files."sway/applications.conf".source} "${homeName}/applications.conf"
+                  ${lib.optionalString (files ? "sway/noctalia.conf") ''
+                    cp ${files."sway/noctalia.conf".source} "${homeName}/noctalia.conf"
+                  ''}
+                  ${lib.optionalString (files ? "sway/host-outputs.conf") ''
+                    cp ${files."sway/host-outputs.conf".source} "${homeName}/host-outputs.conf"
+                  ''}
+                  sway --validate -c "$PWD/${homeName}/config" 2>validation.log || { cat validation.log; exit 1; }
+                  # Sway can report errors in included fragments without failing its parent config.
+                  if grep -Ei 'Error on line|Error\(s\) loading config|Overwriting binding' validation.log; then
+                    exit 1
+                  fi
+                ''
+              ) (builtins.attrNames wmHomes)}
+              touch "$out"
+            '';
 
         theme-switch =
           pkgs.runCommand "theme-switch-check"

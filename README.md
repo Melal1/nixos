@@ -719,6 +719,16 @@ When replacing an existing asset destination, setup moves it to `.bk`, `.bk.1`, 
 
 Niri automatically configures outputs until `nwg-displays` creates `~/.config/niri/monitor.kdl`. The include is optional, and existing monitor configurations remain editable. Niri also starts and supervises `xwayland-satellite` on demand.
 
+### Sway on Snowflake
+
+Select **Sway** in Ly after applying both the NixOS and Home Manager configurations. Niri is the system default. Sway starts with Snowflake’s existing two-monitor arrangement. Use `nwg-displays` to save overrides. Edit [session.conf](modules/home/programs/wm/sway/session.conf) and run `swaymsg reload` to change bindings.
+
+Each monitor starts on its own workspace 1. **Super+1–9** opens a numbered workspace on the focused monitor. **Super+Shift+1–9** sends the focused window to that monitor’s numbered workspace. Sway distinguishes them internally with names such as `1:HDMI-A-1` and `1:DP-1`.
+
+The keyboard layouts, terminals, browser, Noctalia panels, media controls and screenshot shortcuts follow Niri. **Super+O** opens Noctalia’s window switcher. **Super+[** and **Super+]** set the next split horizontally or vertically. **Super+W** switches between tabs and a split. **Super+Shift+P** toggles display power in both directions.
+
+Standard Sway tiles windows in a tree. Niri’s scrolling columns, blur, rounded corners and per-window screen-capture exclusion have no direct equivalent here. KeePassXC and GNOME Secrets can be visible in Sway screenshots and screen shares.
+
 The selected browser is Helium on both hosts; LibreWolf remains available. Home Manager generates Niri's browser binding and environment from `home.sessionVariables.BROWSER`; `Mod+B` expands `$BROWSER` at launch.
 
 ## Configuration files and ownership

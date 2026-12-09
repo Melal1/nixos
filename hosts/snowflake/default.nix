@@ -42,7 +42,13 @@
     };
   };
 
-  my.desktop.niri.enable = true;
+  my.desktop = {
+    niri.enable = true;
+    sway.enable = true;
+  };
+  services.displayManager.defaultSession = lib.mkIf config.my.desktop.niri.enable (
+    lib.mkDefault "niri"
+  );
 
   my.programs = {
     nix-ld.enable = true;

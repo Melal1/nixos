@@ -88,6 +88,7 @@ let
       media.enable = false;
       dev = allDevOff;
       wm.niri.enable = false;
+      wm.sway.enable = false;
       noctalia.enable = lib.mkForce false;
       skwd.enable = false;
       openrgb.enable = lib.mkForce false;
@@ -637,6 +638,24 @@ let
       noNiri.config.my.home.noctalia.enable
       && noFiles "niri/" noNiri.config.xdg.configFile
       && !(noNiri.config.home.file ? ".config/niri/config.kdl");
+    snowflake-offers-both-sessions =
+      base.config.services.displayManager.ly.enable
+      && base.config.services.displayManager.defaultSession == "niri"
+      && lib.all (s: builtins.elem s base.config.services.displayManager.sessionData.sessionNames) [
+        "niri"
+        "sway"
+      ]
+      && home.config.my.home.wm.niri.enable
+      && home.config.my.home.wm.sway.enable
+      && !rustyHost.config.programs.sway.enable
+      && !rusty.config.my.home.wm.sway.enable;
+    sway-session-integrations =
+      noNiri.config.xdg.configFile ? "sway/config"
+      && !(noUserFeatures.config.xdg.configFile ? "sway/config")
+      && !(noUserFeatures.config.home.file ? ".local/bin/sway-autostart")
+      && !(noNoctalia.config.xdg.configFile ? "sway/noctalia.conf")
+      && !lib.hasInfix "playerctl" noMedia.config.xdg.configFile."sway/applications.conf".text
+      && precedes "skwd-helm apply" "gsr-ui" noNiri.config.home.file.".local/bin/sway-autostart".text;
     host-capabilities-independent =
       base.config.services.pipewire.enable
       && base.config.programs.dconf.enable
@@ -656,7 +675,11 @@ let
       hasPackage home.pkgs.easyeffects home.config.home.packages
       && !(home.config.systemd.user.services ? easyeffects)
       && !lib.hasInfix "easyeffects" home.config.home.file.".local/bin/niri-autostart".text
-      && home.config.systemd.user.services.skwd-walld.Install.WantedBy == [ "graphical-session.target" ]
+      && home.config.systemd.user.services.skwd-walld.Unit.ConditionEnvironment == "WAYLAND_DISPLAY"
+      && home.config.systemd.user.services.skwd-walld.Install.WantedBy == [
+        "graphical-session.target"
+        "sway-session.target"
+      ]
       && !(home.config.systemd.user.services ? noctalia)
       && !(home.config.systemd.user.services ? uxplay)
       && !lib.hasInfix "gsr-ui" noGsr.config.home.file.".local/bin/niri-autostart".text
