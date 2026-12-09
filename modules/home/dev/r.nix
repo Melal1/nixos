@@ -1,8 +1,7 @@
-{
-  config,
-  lib,
-  unstable,
-  ...
+{ config
+, lib
+, unstable
+, ...
 }:
 let
   cfg = config.my.home.dev.r;
@@ -10,6 +9,8 @@ let
   # Keep R and its libraries aligned with RStudio's supported Electron build.
   rPkgs = with unstable.rPackages; [
     nortest
+    DescTools
+    goftest
     ggplot2
     dplyr
   ];
