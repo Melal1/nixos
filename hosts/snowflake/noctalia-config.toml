@@ -16,8 +16,8 @@ radius_top_left = 0
 radius_top_right = 0
 thickness = 38
 widget_spacing = 9
-start = [ "workspaces", "weather" ]
-end = ["indicator", "audio_visualizer", "widget", "tray", "keyboard_layout"]
+start = [ "workspaces", "audio_visualizer", "weather" ]
+end = [ "widget", "spacer_2", "indicator", "tray", "keyboard_layout" ]
 
 [bar.default.dead_zone.actions]
 back = "annotate"
@@ -132,8 +132,9 @@ position_vertical = "bottom_center"
 [plugin_settings."thepunkoff/pomodoro"]
 auto-start-breaks = true
 long-break-duration = 45
-short-break-duration = 25
-work-duration = 45
+sessions-before-long-break = 2
+short-break-duration = 20
+work-duration = 50
 
 [shell]
 app_icon_color = "on_error"
@@ -202,11 +203,19 @@ font_weight = 700
 format = "{: %l:%M %P}"
 scale = 1.1500000000000001
 
+[widget.clock.actions]
+left = "panel-toggle control-center"
+right = "panel-toggle control-center calendar"
+
 [widget.keyboard_layout]
 glyph = "keyboard-filled"
 
 [widget.launcher]
 enabled = false
+
+[widget.spacer_2]
+length = 23
+type = "spacer"
 
 [widget.tray]
 drawer = true
@@ -215,13 +224,14 @@ drawer_item_size = 22.0
 
 [widget.workspaces]
 active_pill_size = 2.4
+enabled = false
 focused_output_only = true
 hide_when_empty = true
-show_all_outputs = true
+monitors = [ "*" ]
 show_labels = false
 
 [widget.widget]
-scale = 1.25
+scale = 1.1
 type = "thepunkoff/pomodoro:widget"
 widget-glyph-main = "clock"
 widget-glyph-work = "coffee"
@@ -288,9 +298,6 @@ show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
 
-[plugin_settings."raycursive/discord-voice"]
-discord_binary = "discord"
-
 [plugins]
 enabled = ["noctalia/bongocat", "knyrps/nix-search", "thepunkoff/pomodoro", "noctalia/timer", "detluck/performance-plus"]
 
@@ -333,12 +340,3 @@ label = "Shut Down"
 shortcut = "6"
 variant = "destructive"
 countdown_seconds = 5
-
-[widget.bar]
-capsule_border_width = 0.0
-capsule_fill = "primary"
-glyph = "brand-discord-filled"
-hide_when_disconnected = true
-scale = 1.1
-show_channel_name = true
-type = "raycursive/discord-voice:bar"
