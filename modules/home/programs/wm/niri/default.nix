@@ -1,23 +1,15 @@
 {
   config,
   lib,
-  pkgs,
   osConfig ? null,
   ...
 }:
 let
   cfg = config.my.home;
-  fromSystem = import ../../../lib/after-home-packages.nix lib;
   niriDir = "${cfg.dotfilesDir}/modules/home/programs/wm/niri";
   hasBattery = osConfig != null && (osConfig.my.hardware.battery.present or false);
 in
 {
-  options.my.home.wm.niri.startupCommands = lib.mkOption {
-    type = lib.types.lines;
-    default = "";
-    description = "Shell commands contributed by applications to run from the Niri startup script.";
-  };
-
   config = lib.mkIf cfg.wm.niri.enable {
     assertions = [
       {
@@ -25,20 +17,6 @@ in
         message = "Niri user configuration requires the NixOS Niri session and PAM/portal prerequisites.";
       }
     ];
-    home.packages = fromSystem (
-      with pkgs;
-      [
-        wl-clipboard
-        nwg-displays
-        gnome-frog
-        cliphist
-        # orca
-        # procps
-        wireplumber
-      ]
-      ++ lib.optional hasBattery pkgs.brightnessctl
-    );
-
     home.file.".config/niri/config.kdl".source =
       config.lib.file.mkOutOfStoreSymlink "${niriDir}/session.kdl";
 
@@ -85,19 +63,5 @@ in
         run ln -s ${lib.escapeShellArg "${config.xdg.configHome}/niri/themes/default.kdl"} "$dest"
       fi
     '';
-
-    home.file.".local/bin/niri-autostart" = {
-      executable = true;
-      text = ''
-        #!${pkgs.bash}/bin/bash
-        export PATH=${
-          lib.makeBinPath [
-            pkgs.coreutils
-            pkgs.procps
-          ]
-        }:$PATH
-      ''
-      + cfg.wm.niri.startupCommands;
-    };
   };
 }
