@@ -169,4 +169,3 @@ NetworkManager, Bluetooth, UPower, and power-profiles-daemon are host choices. E
 | `my.hardware.gpu.amd.enable` | Boolean, `false` | Snowflake enables AMD graphics, LACT, and overdrive. When OBS is also enabled, its Home module automatically adds the VA-API plugin. |
 | `programs.obs-studio.enable` (Home Manager) | Boolean, `false` | Snowflake enables OBS. The AMD, screen-recorder, and UXPlay host switches do not enable OBS. |
 | `my.home.obs.gstreamer.enable` | Boolean, `false` | Snowflake adds the optional UDP/RTP and software-decoding plugin to enabled OBS. |
-| `services.easyeffects.enable` (Home Manager) | Boolean, `false` | Snowflake enables EasyEffects. When a host is supplied, the Home module requires both NixOS `programs.dconf.enable` and `services.pipewire.enable`. Those prerequisites can be enabled without the client. |

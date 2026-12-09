@@ -100,7 +100,6 @@ let
     programs.foot.enable = false;
     programs.nh.enable = false;
     programs.obs-studio.enable = lib.mkForce false;
-    services.easyeffects.enable = lib.mkForce false;
   };
   noUserFeatures = homeFor base homeOff;
   noNoctalia = homeFor base { my.home.noctalia.enable = lib.mkForce false; };
@@ -152,7 +151,6 @@ let
   noRgbServer = homeFor (base.extendModules {
     modules = [ { my.hardware.rgb.enable = lib.mkForce false; } ];
   }) { };
-  noEasyEffects = homeFor base { services.easyeffects.enable = lib.mkForce false; };
   # Package lists can be selected without importing Melal's common features.
   packageOnly = inputs.home-manager.lib.homeManagerConfiguration {
     inherit (home) pkgs;
@@ -655,15 +653,14 @@ let
       && !(base.config.systemd.user.services ? skwd-walld)
       && !(base.config.systemd.user.services ? noctalia);
     user-startup-owners =
-      home.config.services.easyeffects.enable
-      && home.config.systemd.user.services.easyeffects.Install.WantedBy == [ "graphical-session.target" ]
+      hasPackage home.pkgs.easyeffects home.config.home.packages
+      && !(home.config.systemd.user.services ? easyeffects)
       && !lib.hasInfix "easyeffects" home.config.home.file.".local/bin/niri-autostart".text
       && home.config.systemd.user.services.skwd-walld.Install.WantedBy == [ "graphical-session.target" ]
       && !(home.config.systemd.user.services ? noctalia)
       && !(home.config.systemd.user.services ? uxplay)
       && !lib.hasInfix "gsr-ui" noGsr.config.home.file.".local/bin/niri-autostart".text
       && !(noGsr.config.home.file ? ".local/bin/mpv-mix")
-      && !(noEasyEffects.config.systemd.user.services ? easyeffects)
       && !(noUserFeatures.config.systemd.user.services ? skwd-walld)
       && !(noUserFeatures.config.systemd.user.services ? openrgb-client);
     niri-startup-command-merge =

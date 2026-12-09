@@ -184,7 +184,7 @@ Their existing storage, secrets, grants and lifecycle policies are preserved.
 | Feature | NixOS | Home Manager and startup |
 | --- | --- | --- |
 | UXPlay | `my.programs.ipad-screen-mirror.enable`: manual `uxplay` launcher, system Avahi publishing, mDNS and receiver firewall | No separate HM option; receiver startup remains manual |
-| EasyEffects | PipeWire and `programs.dconf.enable` | `services.easyeffects.enable`: graphical-session unit; replaces the Niri launch |
+| EasyEffects | PipeWire and `programs.dconf.enable` | Snowflake installs `pkgs.easyeffects` for manual launch; no managed autostart |
 | OBS | Existing audio/graphics/device support | `programs.obs-studio.enable`: same plugins; `my.home.obs.gstreamer.enable` selects the GStreamer wrapper |
 | GPU Screen Recorder | `my.programs.gpu-screen-recorder.enable`: recorder and KMS capability wrapper | `my.home.gpu-screen-recorder-ui.enable`, optional `.autostart`: frontends and Niri launch |
 | WinApps | `my.virtualisation.winapps.enable`: host support; requires `my.virtualisation.podman.enable` | Automatically follows the NixOS switch through `osConfig`; optional `my.home.winapps.launcher.enable` adds the tray launcher |

@@ -17,7 +17,9 @@
   ];
 
   # buildEnv keeps the priority of the first occurrence of an output.
-  home.packages = lib.mkIf config.my.home.noctalia.enable (lib.mkBefore [ pkgs.python3 ]);
+  home.packages = lib.mkBefore (
+    (lib.optional config.my.home.noctalia.enable pkgs.python3) ++ [ pkgs.easyeffects ]
+  );
 
   my.home = {
     noctalia.enable = lib.mkDefault true;
@@ -46,6 +48,5 @@
     };
     obs.gstreamer.enable = lib.mkDefault true;
   };
-  services.easyeffects.enable = lib.mkDefault true;
   programs.obs-studio.enable = lib.mkDefault true;
 }

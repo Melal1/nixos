@@ -128,7 +128,7 @@ Prefix: `my.home.`. Feature switches in the next table and development table def
 
 Core apps: Home Manager CLI, Fish (grc/fzf-fish, vi keys, `rgn`/`rgi` search helpers), Git (`main` branch; `melal`/`melal.1@hotmail.com`), Starship, Zoxide, Direnv/nix-direnv, Fastfetch, Yazi (Onedark; Rose Pine available), Lazygit/delta, Nh (`--keep-since 4d --keep 3` cleanup), tmux, ripgrep, bat, lsd, grc, fzf. Both host package files select nightly Neovim. `EDITOR` defaults to `nvim` when enabled and `nano` otherwise.
 
-Desktop preset also enables unstable Kitty (Caskaydia Cove 18) and Foot/server (SemiBold 14), `BROWSER=helium`; browser installed by bundle. Ghostty configuration/themes exist but it is disabled. Media uses `~/Audio`, PipeWire + visualizer FIFO, private socket activation (`0600` socket/`0700` directory), no MPD TCP listener. S enables `services.easyeffects.enable` (requires dconf/PipeWire) and `programs.obs-studio.enable`; OBS plugins: wlrobs, background removal, PipeWire audio, vkcapture, AMD VAAPI, GStreamer.
+Desktop preset also enables unstable Kitty (Caskaydia Cove 18) and Foot/server (SemiBold 14), `BROWSER=helium`; browser installed by bundle. Ghostty configuration/themes exist but it is disabled. Media uses `~/Audio`, PipeWire + visualizer FIFO, private socket activation (`0600` socket/`0700` directory), no MPD TCP listener. S installs EasyEffects for manual launches and enables `programs.obs-studio.enable`. OBS plugins: wlrobs, background removal, PipeWire audio, vkcapture, AMD VAAPI, GStreamer.
 
 ## Package bundles / host additions
 
