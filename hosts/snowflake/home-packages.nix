@@ -11,6 +11,14 @@ let
     system = sys;
     config.allowUnfree = true;
   };
+  kdenlive = pkgs.kdePackages.kdenlive.overrideAttrs (old: {
+    preFixup = (old.preFixup or "") + ''
+      qtWrapperArgs+=(
+        --prefix XDG_DATA_DIRS : "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+        --prefix XDG_DATA_DIRS : "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}"
+      )
+    '';
+  });
 in
 {
   programs.neovim = {
@@ -47,7 +55,8 @@ in
 
       # Media and graphics
       imagemagick
-      kdePackages.kdenlive
+      # kdePackages.kdenlive
+      kdenlive
       puddletag
       exiftool
 
