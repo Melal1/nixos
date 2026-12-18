@@ -59,6 +59,11 @@
   };
 
   programs.gamescope.enable = true;
+  my.snowflake.winappsVfio = {
+    casual.enable = true;
+    performance.enable = true;
+  };
+
   programs.localsend = {
     enable = true;
     openFirewall = true;
