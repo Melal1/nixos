@@ -36,8 +36,7 @@ in
 
     ])
     ++ (with unstable; [
-      # Communication and file sharing
-      localsend
+      # Communication
       telegram-desktop
 
       # Audio routing

@@ -7,6 +7,7 @@
 let
   cfg = config.my.home;
   niriDir = "${cfg.dotfilesDir}/modules/home/programs/wm/niri";
+  recorder = cfg.gpu-screen-recorder-ui;
   hasBattery = osConfig != null && (osConfig.my.hardware.battery.present or false);
 in
 {
@@ -36,6 +37,10 @@ in
       binds {
         ${lib.optionalString config.programs.foot.enable ''Mod+Q hotkey-overlay-title="Open foot" { spawn "foot"; }''}
         ${lib.optionalString config.programs.kitty.enable ''Mod+Shift+Q hotkey-overlay-title="Open kitty" { spawn "kitty"; }''}
+        ${lib.optionalString (recorder.enable && recorder.replayShortcuts.enable) ''
+          Mod+F9 repeat=false hotkey-overlay-title="Start or stop instant replay" { spawn "gsr-ui-cli" "toggle-replay"; }
+          Mod+F10 repeat=false hotkey-overlay-title="Save instant replay" { spawn "gsr-ui-cli" "replay-save"; }
+        ''}
         ${lib.optionalString cfg.media.enable ''
           XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
           XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }

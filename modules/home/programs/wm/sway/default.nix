@@ -7,6 +7,7 @@
 }:
 let
   cfg = config.my.home;
+  recorder = cfg.gpu-screen-recorder-ui;
   hasBattery = osConfig != null && (osConfig.my.hardware.battery.present or false);
   workspace = pkgs.writeScript "sway-workspace" ''
     #!${lib.getExe pkgs.python3}
@@ -86,6 +87,10 @@ in
         ''}
         ${lib.optionalString config.programs.foot.enable "bindsym --to-code $mod+q exec foot"}
         ${lib.optionalString config.programs.kitty.enable "bindsym --to-code $mod+Shift+q exec kitty"}
+        ${lib.optionalString (recorder.enable && recorder.replayShortcuts.enable) ''
+          bindsym --no-repeat --to-code $mod+F9 exec gsr-ui-cli toggle-replay
+          bindsym --no-repeat --to-code $mod+F10 exec gsr-ui-cli replay-save
+        ''}
         ${lib.optionalString cfg.media.enable ''
           bindsym --locked XF86AudioPlay exec playerctl play-pause
           bindsym --locked XF86AudioStop exec playerctl stop

@@ -41,6 +41,7 @@
     gpu-screen-recorder-ui = {
       enable = osConfig.my.programs.gpu-screen-recorder.enable;
       autostart = lib.mkDefault true;
+      replayShortcuts.enable = true;
     };
     winapps = {
       launcher.enable = lib.mkDefault true;

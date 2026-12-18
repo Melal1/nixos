@@ -20,6 +20,7 @@ in
   options.my.home.gpu-screen-recorder-ui = {
     enable = lib.mkEnableOption "GPU Screen Recorder frontends";
     autostart = lib.mkEnableOption "the GPU Screen Recorder UI overlay at compositor login";
+    replayShortcuts.enable = lib.mkEnableOption "GPU Screen Recorder replay shortcuts in supported compositors";
   };
   config = lib.mkIf cfg.enable {
     my.home.wm = {

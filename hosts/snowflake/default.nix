@@ -59,6 +59,10 @@
   };
 
   programs.gamescope.enable = true;
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
 
   # Shared audio/session and shell backends are independent host capabilities.
   programs.dconf.enable = true;

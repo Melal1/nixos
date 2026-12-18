@@ -7,10 +7,6 @@
 let
   fromSystem = import ../../modules/home/lib/after-home-packages.nix lib;
   sys = pkgs.stdenv.hostPlatform.system;
-  discordPkgs = import inputs.discord-tmp {
-    system = sys;
-    config.allowUnfree = true;
-  };
   kdenlive = pkgs.kdePackages.kdenlive.overrideAttrs (old: {
     preFixup = (old.preFixup or "") + ''
       qtWrapperArgs+=(
@@ -51,7 +47,7 @@ in
       btop-rocm
 
       # Communication
-      discordPkgs.discord
+      discord
 
       # Media and graphics
       imagemagick
@@ -76,6 +72,7 @@ in
       anydesk
 
       # Media
+      rmpc
       vlc
       spotify
       ffmpeg

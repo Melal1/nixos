@@ -4,10 +4,11 @@
     pulse.enable = true;
   };
 
-  services.zerotierone.enable = false;
+  services.zerotierone.enable = true;
 
   hardware.uinput.enable = true;
 
   services.printing.enable = false;
+
 
 }
