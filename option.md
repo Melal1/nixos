@@ -128,6 +128,9 @@ To keep recording on Snowflake without its UI, replace the existing `enable = os
 | `my.virtualisation.podman.enable` | Boolean, `false` | Both. Provides the container engine. Podman alone leaves WinApps optional. |
 | `my.virtualisation.winapps.enable` | Boolean, `false` | Snowflake. Requires Podman and the `crun` runtime. Enables KVM access and automatically supplies WinApps, Podman Compose, the VM definition and OEM files to the paired Home. |
 | `my.home.winapps.launcher.enable` | Boolean, `false` | Snowflake defaults to `true`. Set to `false` to omit the tray launcher while keeping WinApps. |
+| `my.snowflake.winappsVfio.casual.enable` | Boolean, `false` | Adds Snowflake's RX 550 passthrough boot entry. |
+| `my.snowflake.winappsVfio.performance.enable` | Boolean, `false` | Adds Snowflake's RX 6700 passthrough boot entry. |
+| `my.home.winapps.vfioLauncher.enable` | Boolean, `false` | On Snowflake, defaults to enabled when either VFIO mode is enabled. Adds the Windows VM app menu entry. |
 | `my.home.winapps.windowsVersion` | String, `"11"` | Windows edition selector. Snowflake uses the default. |
 | `my.home.winapps.ramSize` | String, `"8G"` | Snowflake assigns `"12G"` to the VM. |
 | `my.home.winapps.cpuCores` | Positive integer, `4` | Snowflake assigns `8` virtual CPUs. |

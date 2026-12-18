@@ -294,6 +294,63 @@ shortcuts created by `winapps-setup` are also managed by that tool, not Home Man
 See the [upstream Podman guide](https://github.com/winapps-org/winapps/blob/main/docs/docker.md#podman)
 for VM maintenance.
 
+#### Snowflake GPU modes
+
+Both GPU modes default to off. Regular WinApps only needs
+`my.virtualisation.winapps.enable = true`. To add a passthrough boot entry on
+Snowflake, set `my.snowflake.winappsVfio.casual.enable` or
+`my.snowflake.winappsVfio.performance.enable` to `true` in the host config.
+Enable both to offer both entries. Apply Home Manager to update the VFIO app
+menu entry.
+
+Choose a mode in GRUB when starting Snowflake. The two WinApps entries reserve
+the selected Radeon and its HDMI/DP audio for VFIO before the Linux graphics
+driver loads. This reservation lasts until reboot, even when Windows is off.
+
+| GRUB entry | Windows | Linux |
+| --- | --- | --- |
+| NixOS - Default | Regular WinApps with virtual graphics | Both GPUs |
+| NixOS - WinApps Casual (Windows RX 550) | RX 550 | RX 6700 |
+| NixOS - WinApps Performance (Windows RX 6700) | RX 6700 | RX 550 |
+
+The upper CPU slot holds the RX 550 (`08:00.0` and `08:00.1`). The lower
+chipset slot holds the RX 6700 (`06:00.0` and `06:00.1`) at PCIe 3.0 ×4.
+GRUB appears on the RX 6700. After selecting Performance, switch at least one
+monitor to the RX 550 input for the Linux desktop. In Casual, keep a monitor
+on the RX 6700. Log in to Linux and start the existing Windows installation
+on demand in either WinApps entry.
+
+```bash
+sudo systemctl start winapps-vfio
+```
+
+For first setup, use the Windows GPU's monitor input if
+[the local console](http://127.0.0.1:8006) goes black. Check the Radeon driver
+in Device Manager. Install the [B8-rc1 Windows IDD](https://looking-glass.io/downloads)
+as administrator with IVSHMEM enabled. Disable the legacy Host service if the
+installer prompts you. Restart Windows if requested. Keep the IDD and Linux
+client on the same release when upgrading.
+
+On the Linux monitor input, run `looking-glass-client`. Enable the Looking Glass
+display in Windows Display Settings and make it primary if necessary. The IDD
+sends video and handles keyboard and mouse input over shared memory. Scroll Lock
+toggles input capture. A private SPICE socket provides audio and input fallback.
+
+Shut down from the Windows Start menu or run `sudo systemctl stop winapps-vfio`.
+Use the same start command to launch Windows again. Both modes share the
+existing `winapps_data` volume with regular WinApps. Keep the regular WinApps
+launcher closed while the passthrough VM is running.
+
+Check `journalctl -b -u winapps-vfio` if startup fails. The service checks
+the boot selection, drivers, PCI IDs and IOMMU group members before launch.
+Default and Casual use native IOMMU grouping. **Performance alone uses the
+ACS override** because the lower slot shares a native group with SATA, USB
+and Ethernet. The override changes the groups Linux reports. Hardware can
+still allow peer-to-peer DMA to bypass the IOMMU, including access to the
+host storage controller. Use Performance only with a trusted Windows guest.
+The launcher checks the current groups before granting VFIO access and
+rejects a group containing anything beyond the selected GPU and its audio.
+
 ### Private media resources
 
 MPD keeps its existing data directory and socket activation. It listens only on

@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ./keyboard.nix
     ./kernel.nix
+    ./winapps-vfio
     ../../modules/nixos
   ];
 

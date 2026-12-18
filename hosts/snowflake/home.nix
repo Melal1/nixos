@@ -13,6 +13,7 @@
     ../../modules/home/packages/io.nix
     ../../modules/home/packages/database-clients.nix
     ./home-packages.nix
+    ./winapps-vfio/home.nix
   ];
 
   # buildEnv keeps the priority of the first occurrence of an output.
